@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOR - منتجات التجميل الطبيعية</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .header {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+        
+        .logo {
+            font-size: 3.5rem;
+            font-weight: bold;
+            background: linear-gradient(45deg, #ff6b9d, #c44569);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .subtitle {
+            color: #fff;
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            text-shadow: 0 1px 3px rgba(0,0,0,0.3);
+        }
+        
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .product-showcase {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .product-image-placeholder {
+            width: 100%;
+            height: 300px;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .product-image-placeholder::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.3), transparent);
+            transform: rotate(45deg);
+            animation: shine 3s infinite;
+        }
+        
+        @keyframes shine {
+            0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+            50% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+            100% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+        }
+        
+        .product-info h3 {
+            color: #764ba2;
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+        
+        .product-description {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+        
+        .order-form {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #764ba2;
+            font-size: 1.1rem;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e1e5e9;
+            border-radius: 12px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: rgba(255, 255, 255, 0.9);
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: #ff6b9d;
+            box-shadow: 0 0 0 3px rgba(255, 107, 157, 0.1);
+            transform: translateY(-2px);
+        }
+        
+        .product-select {
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='m6 8 4 4 4-4'/%3e%3c/svg%3e");
+            background-position: left 12px center;
+            background-repeat: no-repeat;
+            background-size: 16px 12px;
+            padding-left: 40px;
+        }
+        
+        .btn-submit {
+            background: linear-gradient(135deg, #ff6b9d, #764ba2);
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn-submit:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(255, 107, 157, 0.4);
+        }
+        
+        .btn-submit:active {
+            transform: translateY(-1px);
+        }
+        
+        .adsense-container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 20px;
+            margin: 30px 0;
+            text-align: center;
+            min-height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            border: 2px dashed #ddd;
+        }
+        
+        .adsense-placeholder {
+            color: #999;
+            font-size: 1.1rem;
+        }
+        
+        .footer {
+            text-align: center;
+            color: rgba(255, 255, 255, 0.8);
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 15px;
+        }
+        
+        .success-message {
+            display: none;
+            background: linear-gradient(135deg, #4facfe, #00f2fe);
+            color: white;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            text-align: center;
+            animation: slideIn 0.5s ease;
+        }
+        
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .logo {
+                font-size: 2.5rem;
+            }
+            
+            .container {
+                padding: 15px;
+            }
+        }
+        
+        .floating-elements {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: -1;
+        }
+        
+        .floating-circle {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 107, 157, 0.1);
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        .floating-circle:nth-child(1) {
+            width: 80px;
+            height: 80px;
+            top: 20%;
+            left: 10%;
+            animation-delay: -2s;
+        }
+        
+        .floating-circle:nth-child(2) {
+            width: 120px;
+            height: 120px;
+            top: 60%;
+            right: 10%;
+            animation-delay: -4s;
+        }
+        
+        .floating-circle:nth-child(3) {
+            width: 60px;
+            height: 60px;
+            bottom: 20%;
+            left: 20%;
+            animation-delay: -1s;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(180deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-elements">
+        <div class="floating-circle"></div>
+        <div class="floating-circle"></div>
+        <div class="floating-circle"></div>
+    </div>
+
+    <div class="container">
+        <header class="header">
+            <div class="logo">DOR</div>
+            <p class="subtitle">منتجات التجميل الطبيعية المصنوعة بحب في الجزائر</p>
+        </header>
+
+        <div class="success-message" id="successMessage">
+            تم إرسال طلبك بنجاح! سنتواصل معك قريباً.
+        </div>
+
+        <div class="main-content">
+            <div class="product-showcase">
+                <div class="product-image-placeholder">
+                    <span>ضع صورة منتجك هنا</span>
+                </div>
+                <div class="product-info">
+                    <h3>منتجات DOR الطبيعية</h3>
+                    <p class="product-description">
+                        اكتشف مجموعتنا الفاخرة من منتجات التجميل الطبيعية المصنوعة خصيصاً لك.
+                        شامبو، جل استحمام، صابون طبيعي وأكثر. جميع منتجاتنا مصنوعة من مواد طبيعية 100%
+                        وآمنة على البشرة والشعر.
+                    </p>
+                </div>
+            </div>
+
+            <div class="order-form">
+                <h2 style="color: #764ba2; margin-bottom: 25px; text-align: center;">اطلب منتجك الآن</h2>
+                <form id="orderForm">
+                    <div class="form-group">
+                        <label for="product">اختر المنتج:</label>
+                        <select id="product" name="product" class="form-control product-select" required>
+                            <option value="">-- اختر المنتج --</option>
+                            <option value="shampoo">شامبو طبيعي</option>
+                            <option value="shower-gel">جل الاستحمام</option>
+                            <option value="natural-soap">صابون طبيعي</option>
+                            <option value="face-cream">كريم الوجه</option>
+                            <option value="hair-mask">ماسك الشعر</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="quantity">الكمية:</label>
+                        <input type="number" id="quantity" name="quantity" class="form-control" min="1" max="10" value="1" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">رقم الهاتف:</label>
+                        <input type="tel" id="phone" name="phone" class="form-control" placeholder="0555123456" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="wilaya">الولاية:</label>
+                        <select id="wilaya" name="wilaya" class="form-control product-select" required>
+                            <option value="">-- اختر الولاية --</option>
+                            <option value="01">أدرار</option>
+                            <option value="02">الشلف</option>
+                            <option value="03">الأغواط</option>
+                            <option value="04">أم البواقي</option>
+                            <option value="05">باتنة</option>
+                            <option value="06">بجاية</option>
+                            <option value="07">بسكرة</option>
+                            <option value="08">بشار</option>
+                            <option value="09">البليدة</option>
+                            <option value="10">البويرة</option>
+                            <option value="11">تمنراست</option>
+                            <option value="12">تبسة</option>
+                            <option value="13">تلمسان</option>
+                            <option value="14">تيارت</option>
+                            <option value="15">تيزي وزو</option>
+                            <option value="16">الجزائر</option>
+                            <option value="17">الجلفة</option>
+                            <option value="18">جيجل</option>
+                            <option value="19">سطيف</option>
+                            <option value="20">سعيدة</option>
+                            <option value="21">سكيكدة</option>
+                            <option value="22">سيدي بلعباس</option>
+                            <option value="23">عنابة</option>
+                            <option value="24">قالمة</option>
+                            <option value="25">قسنطينة</option>
+                            <option value="26">المدية</option>
+                            <option value="27">مستغانم</option>
+                            <option value="28">المسيلة</option>
+                            <option value="29">معسكر</option>
+                            <option value="30">ورقلة</option>
+                            <option value="31">وهران</option>
+                            <option value="32">البيض</option>
+                            <option value="33">إليزي</option>
+                            <option value="34">برج بوعريريج</option>
+                            <option value="35">بومرداس</option>
+                            <option value="36">الطارف</option>
+                            <option value="37">تندوف</option>
+                            <option value="38">تيسمسيلت</option>
+                            <option value="39">الوادي</option>
+                            <option value="40">خنشلة</option>
+                            <option value="41">سوق أهراس</option>
+                            <option value="42">تيبازة</option>
+                            <option value="43">ميلة</option>
+                            <option value="44">عين الدفلى</option>
+                            <option value="45">النعامة</option>
+                            <option value="46">عين تموشنت</option>
+                            <option value="47">غرداية</option>
+                            <option value="48">غليزان</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="notes">ملاحظات إضافية (اختياري):</label>
+                        <textarea id="notes" name="notes" class="form-control" rows="3" placeholder="أي ملاحظات خاصة بطلبك..."></textarea>
+                    </div>
+
+                    <button type="submit" class="btn-submit">
+                        إرسال الطلب 🛍️
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- مكان إعلانات الأدسنس -->
+        <div class="adsense-container">
+            <div class="adsense-placeholder">
+                مساحة إعلانية - Google AdSense<br>
+                <small>ضع كود الإعلانات هنا</small>
+            </div>
+        </div>
+
+        <footer class="footer">
+            <p>&copy; 2025 DOR - منتجات التجميل الطبيعية | صنع بحب في الجزائر</p>
+        </footer>
+    </div>
+
+    <script>
+        // إنشاء قاعدة بيانات محلية للطلبات
+        if (!localStorage.getItem('dorOrders')) {
+            localStorage.setItem('dorOrders', '[]');
+            localStorage.setItem('orderIdCounter', '1');
+        }
+
+        let orderIdCounter = parseInt(localStorage.getItem('orderIdCounter')) || 1;
+
+        document.getElementById('orderForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // جمع بيانات الطلب
+            const formData = new FormData(this);
+            const orderData = {
+                id: orderIdCounter++,
+                product: formData.get('product'),
+                quantity: parseInt(formData.get('quantity')),
+                phone: formData.get('phone'),
+                wilaya: formData.get('wilaya'),
+                notes: formData.get('notes') || '',
+                orderDate: new Date().toLocaleString('ar-DZ'),
+                status: 'جديد'
+            };
+
+            // حفظ الطلب في قاعدة البيانات المحلية
+            let orders = JSON.parse(localStorage.getItem('dorOrders')) || [];
+            orders.push(orderData);
+            localStorage.setItem('dorOrders', JSON.stringify(orders));
+            localStorage.setItem('orderIdCounter', orderIdCounter.toString());
+
+            // إظهار رسالة النجاح
+            const successMessage = document.getElementById('successMessage');
+            successMessage.style.display = 'block';
+            
+            // مسح النموذج
+            this.reset();
+            
+            // إخفاء رسالة النجاح بعد 5 ثواني
+            setTimeout(() => {
+                successMessage.style.display = 'none';
+            }, 5000);
+            
+            // التمرير إلى الأعلى
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            
+            console.log('تم حفظ الطلب:', orderData);
+        });
+
+        // تأثيرات بصرية
+        document.querySelectorAll('.form-control').forEach(input => {
+            input.addEventListener('focus', function() {
+                this.parentNode.style.transform = 'scale(1.02)';
+            });
+            
+            input.addEventListener('blur', function() {
+                this.parentNode.style.transform = 'scale(1)';
+            });
+        });
+    </script>
+</body>
+</html>
